@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ĐỀ CUỐI HỌC KỲ I TOÁN 12 - SỞ GD&amp;ĐT HÀ NỘI - MÃ ĐỀ 1205 - Làm bài</title>
+<title>Sở GD&amp;ĐT TP. Hà Nội · Mã đề 1205 - Làm bài</title>
 <style>:root{--m:#85CED1}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -78,7 +78,7 @@ chtml:{mtextInheritFont:true},options:{ignoreHtmlClass:'khong-toan',enableMenu:f
 <script async src="../mathjax/tex-chtml.js"></script>
 </head>
 <body class="lam-bai">
-<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>ĐỀ CUỐI HỌC KỲ I TOÁN 12 - SỞ GD&amp;ĐT HÀ NỘI - MÃ ĐỀ 1205</h1><div id="cong-cu"></div></div></header>
+<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>Sở GD&amp;ĐT TP. Hà Nội · Mã đề 1205</h1><div id="cong-cu"></div></div></header>
 <main class="khung" id="than">
 <h2 class="phan">PHẦN I. Trắc nghiệm nhiều lựa chọn</h2>
 <section class="cau" id="c1" data-n="1" data-loai="mc" data-da="B"><header><span class="so">Câu 1</span></header><div class="de">Cho hàm số $y=f(x)$ có đồ thị như hình vẽ. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
@@ -855,7 +855,7 @@ function lamBai(){
       bao('Chưa gửi được điểm cho cô, có thể do mạng. Em giữ trang này và bấm Gửi lại.',true)};
     var ngat=window.AbortController?new AbortController():null,hen=setTimeout(function(){if(ngat)ngat.abort()},45000);
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',signal:ngat?ngat.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({de:document.querySelector('.dau h1').textContent,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((Math.min(st.nop,st.het)-st.bat)/1000),diem:st.kq.diem,tong:st.kq.tong,dung:dung+'/'+tongCau,sai:sai.join(', '),tuLuan:tl.join('\n\n'),coTuLuan:D.coTuLuan})})
+    fetch(D.gas,{method:'POST',signal:ngat?ngat.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({de:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((Math.min(st.nop,st.het)-st.bat)/1000),diem:st.kq.diem,tong:st.kq.tong,dung:dung+'/'+tongCau,sai:sai.join(', '),tuLuan:tl.join('\n\n'),coTuLuan:D.coTuLuan})})
     .then(function(r){return r.json()}).then(function(o){clearTimeout(hen);if(!o.ok)return het();dang=false;st.gui=2;ghi(st);bao('✓ Đã gửi điểm cho cô.');lamLai()})
     .catch(function(){clearTimeout(hen);het()})}
   window.addEventListener('online',function(){if(st.nop&&st.kq)gui()});
