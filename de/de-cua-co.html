@@ -40,8 +40,11 @@ body:not(.anh) #dieu,body:not(.anh) #de{display:none}.anh .bangso{display:none}
 .anh #dieu button{border:1.5px solid var(--n);color:var(--n);background:#fff;border-radius:8px;min-height:40px;padding:4px 12px;font-weight:600}
 }
 </style>
+<link rel="stylesheet" href="../giao-dien/chung.css">
+<link rel="icon" href="../giao-dien/bieu-tuong.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b2447">
 </head>
-<body class="lam-bai">
+<body class="trang-de lam-bai">
 <header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về trang chủ">←</a><h1 id="ten">Đang tải đề…</h1><button id="to" hidden aria-label="Phóng to chữ">A+</button><span class="dongho" id="dh"></span><div id="cong-cu"></div></div></header>
 <div class="the" id="tb" role="status">Đang tải đề, em chờ vài giây nhé…</div>
 <form class="the" id="dk" hidden><h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p id="tt"></p><button class="nutto">Bắt đầu làm bài</button></form>
@@ -111,7 +114,7 @@ function dungChu(){
 /* Luyện tập, Trình chiếu: dựng đúng khung của 12 đề có sẵn rồi dùng chung bộ máy chấm */
 function dungOn(){
   tb('');if(D.kieu!=='chu'||!{'luyen-tap':1,'trinh-chieu':1}[BAN])return tb('Đề này chỉ có phần Làm bài.');
-  document.body.className=BAN;document.title=D.ten;$('ten').textContent=D.ten;$('dh').remove();$('to').remove();$('phieu').remove();$('de').remove();$('so').remove();
+  document.body.className='trang-de '+BAN;document.title=D.ten;$('ten').textContent=D.ten;$('dh').remove();$('to').remove();$('phieu').remove();$('de').remove();$('so').remove();
   var than=$('lam'),so=0;than.className='khung';than.hidden=false;than.append(Object.assign(tao('div'),{id:'cau'}));
   moiCau(function(c,k){so++;var da=c.l==='tl'?'':D.da[c.l][k],g=D.lg&&D.lg[c.l]&&D.lg[c.l][k],e=khoiCau(c,k,'',function(e){
     e.id='c'+so;e.dataset.n=so;e.dataset.loai=c.l;e.dataset.da=da;var h;

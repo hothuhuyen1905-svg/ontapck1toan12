@@ -25,7 +25,7 @@ window.THI_SINH=(function(){
     nhac(t,'Ghi đủ họ tên, có dấu. Lần nào cũng ghi giống nhau để cô theo dõi được sự tiến bộ của em.');
     nhac(l,(c?'':'Ghi như trường đặt, ví dụ 12A1. ')+'Trong lớp có bạn trùng cả họ tên thì em ghi thêm số thứ tự sau tên, ví dụ: Nguyễn Văn An 15.');
     if(cu){t.value=cu.ten;if(!c)l.value=cu.lop;var p=tao('p','Máy nhớ tên lần trước: '+cu.ten+(l.value?', lớp '+l.value:'')+'. '),b=tao('button','Không phải em, nhập lại');b.type='button';
-      b.style.cssText='font:inherit;font-weight:600;color:#245B8F;background:#fff;border:1.5px solid #245B8F;border-radius:8px;padding:4px 12px;min-height:38px;cursor:pointer';
+      b.style.cssText='font:inherit;font-weight:600;color:#13386b;background:#fff;border:1.5px solid #13386b;border-radius:8px;padding:4px 12px;min-height:38px;cursor:pointer';
       b.addEventListener('click',function(){quen();t.value=l.value='';if(c)c.xoa();p.remove();t.focus()});p.append(b);f.querySelector('h2').after(p)}
     t.addEventListener('input',function(){t.setCustomValidity('')});l.addEventListener('input',function(){l.setCustomValidity('')});if(c)c.o.addEventListener('change',function(){c.o.setCustomValidity('')});
     f.addEventListener('submit',function(e){
@@ -38,7 +38,7 @@ window.THI_SINH=(function(){
   function lamLai(cha,khoaBai){
     if(cha.querySelector('.lam-lai'))return;var d=tao('p','');d.className='lam-lai';d.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
     [['Làm lại đề này',0],['Bạn khác làm trên máy này',1]].forEach(function(x){var b=tao('button',x[0]);b.type='button';
-      b.style.cssText='font:inherit;font-weight:600;color:#245B8F;background:#fff;border:1.5px solid #245B8F;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer';
+      b.style.cssText='font:inherit;font-weight:600;color:#13386b;background:#fff;border:1.5px solid #13386b;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer';
       b.addEventListener('click',function(){if(!b.dataset.hoi){b.dataset.hoi=1;b.textContent='Kết quả đang xem sẽ đóng lại. Bấm lần nữa';setTimeout(function(){delete b.dataset.hoi;b.textContent=x[0]},5000);return}
         try{localStorage.removeItem(khoaBai)}catch(e){}if(x[1])quen();scrollTo(0,0);location.reload()});d.append(b)});
     cha.append(d)}
