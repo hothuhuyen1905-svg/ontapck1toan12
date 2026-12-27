@@ -10,6 +10,21 @@
 body{color:var(--chu);background:var(--nen);font-family:var(--sans)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d9a21b;outline-offset:2px}
 
+/* Phương án đang chọn: nền xanh đậm, chữ trắng; khi chấm vẫn là xanh lá (đúng), đỏ (sai) */
+.p:hover,.nut2 button:hover{border-color:#1250c4}
+.p.chon,.nut2 .chon{background:#1250c4;border-color:#1250c4;color:#fff;box-shadow:0 2px 8px rgba(18,80,196,.35)}
+.nut2 .chon{font-weight:700}
+.p.chon>b{background:#f6d67a;color:#0b2447}
+.p.dung,.p.sai,.nut2 .dung,.nut2 .sai{border-width:2px;box-shadow:none}
+.p.dung>b{background:#217a3a;color:#fff}.p.sai>b{background:#b3261e;color:#fff}
+.bangso .day{background:#1250c4;border-color:#1250c4;color:#fff}
+
+/* Công thức */
+.p mjx-container,.bang mjx-container,mjx-container.lien{white-space:nowrap}
+.p mjx-container mjx-break,.bang mjx-container mjx-break,mjx-container.lien mjx-break{white-space:nowrap!important}
+mjx-math>mjx-mfrac,mjx-linebox>mjx-mfrac,mjx-math>mjx-mstyle>mjx-mfrac,mjx-linebox>mjx-mstyle>mjx-mfrac,mjx-math>mjx-mrow mjx-mfrac,mjx-math>mjx-mrow>mjx-linebox mjx-mfrac{margin-top:.24em;margin-bottom:.24em}
+mjx-container.lien mjx-mtable{margin-top:.2em;margin-bottom:.2em}
+
 /* Bạn cú mèo */
 .cu{display:block;flex:none;width:108px;height:108px;overflow:visible}
 .cu-loi{display:flex;align-items:center;gap:14px;margin:0 0 14px}
@@ -37,5 +52,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .trang-de .nutto,.trang-de .cc .kt{border-radius:10px;font-weight:600;min-height:44px;padding:7px 18px}
 .trang-de .lg{background:#fbf8ef;border-color:#e8dcbc}
 .trang-de footer{color:#51607a}
+.luyen-tap footer::before{content:"";display:block;width:92px;height:92px;margin:0 auto 8px;background:url(cu-doc-sach.svg) center/contain no-repeat}
+@media print{.luyen-tap footer::before{display:none}}
 .trang-de.anh .cau{box-shadow:none}
 @media(max-width:640px){.trang-de .dau h1{flex-basis:7em}}
