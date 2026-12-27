@@ -592,6 +592,7 @@ Tính khoảng tứ phân vị $\Delta_Q$ của mẫu số liệu ghép nhóm tr
 </main>
 <footer>Nguồn đề: Sở GD&amp;ĐT Thành phố Hồ Chí Minh · Số hóa và trình bày trực tuyến · GV: Hồ Thị Thu Huyền — Trường THPT Cam Lộ, Quảng Trị</footer>
 <script src="../cau-hinh.js"></script>
+<script src="thi-sinh.js"></script>
 <script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "ma-de-2602", "ten": "Mã đề 2602", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
@@ -687,6 +688,7 @@ function lamBai(){
   kq.hidden=true;
   dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><button class="nutto">Bắt đầu làm bài</button>';
   dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài.'+(D.gas?' Họ tên, lớp, điểm và bài tự luận được gửi về cho cô khi nộp bài.':'');
+  if(window.THI_SINH)THI_SINH.gan(dau);
   than.prepend(dau,kq,bs);
   nop=nut('Nộp bài',function(){var t=CAU.filter(function(c){return !daLam(c)}).length;
     if(!nop.dataset.hoi){nop.dataset.hoi=1;nop.textContent=(t?'Còn '+t+' câu trống. ':'')+'Bấm lần nữa để nộp';setTimeout(function(){delete nop.dataset.hoi;nop.textContent='Nộp bài'},5000);return}
@@ -719,9 +721,10 @@ function lamBai(){
     CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});
     o.diem=Math.round(o.diem*100)/100;o.tong=Math.round(o.tong*100)/100;ra(o);gui()}
   function bao(x,lai){if(!tb){tb=tao('p','bao');tb.setAttribute('role','status');kq.append(tb)}tb.textContent=x+' ';if(lai)nut('Gửi lại',function(){lanGui=0;gui()},tb,'nutto')}
+  function lamLai(){if(window.THI_SINH)THI_SINH.lamLai(kq,KHOA)}
   function gui(){
     if(!D.gas||!st.gui||dang)return;
-    if(st.gui===2){bao('✓ Đã gửi điểm cho cô.');return}
+    if(st.gui===2){bao('✓ Đã gửi điểm cho cô.');lamLai();return}
     clearTimeout(cho);dang=true;bao('Đang gửi điểm cho cô…');
     var p=0,k=0,loai='',sai=[],tl=[],dung=0,tongCau=0;
     CAU.forEach(function(c){if(c.dataset.loai!==loai){loai=c.dataset.loai;p++}
@@ -735,7 +738,7 @@ function lamBai(){
     var ngat=window.AbortController?new AbortController():null,hen=setTimeout(function(){if(ngat)ngat.abort()},45000);
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
     fetch(D.gas,{method:'POST',signal:ngat?ngat.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({de:document.querySelector('.dau h1').textContent,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((Math.min(st.nop,st.het)-st.bat)/1000),diem:st.kq.diem,tong:st.kq.tong,dung:dung+'/'+tongCau,sai:sai.join(', '),tuLuan:tl.join('\n\n'),coTuLuan:D.coTuLuan})})
-    .then(function(r){return r.json()}).then(function(o){clearTimeout(hen);if(!o.ok)return het();dang=false;st.gui=2;ghi(st);bao('✓ Đã gửi điểm cho cô.')})
+    .then(function(r){return r.json()}).then(function(o){clearTimeout(hen);if(!o.ok)return het();dang=false;st.gui=2;ghi(st);bao('✓ Đã gửi điểm cho cô.');lamLai()})
     .catch(function(){clearTimeout(hen);het()})}
   window.addEventListener('online',function(){if(st.nop&&st.kq)gui()});
   if(st.nop){chay();khoaBai();if(st.kq){ra(st.kq);gui()}else cham()}else if(st.het)chay();else hien(false)}
