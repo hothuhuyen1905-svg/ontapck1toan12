@@ -3,13 +3,13 @@
 .trang-chu *{box-sizing:border-box}
 [hidden]{display:none!important}
 .trang-chu .khung{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
-.trang-chu .dau{color:#fff;border-bottom:3px solid var(--vang);overflow:hidden;position:relative;
+.trang-chu .dau{color:#fff;border-bottom:3px solid var(--vang);overflow:hidden;position:relative;-webkit-text-size-adjust:100%;text-size-adjust:100%;
  background:radial-gradient(ellipse 60% 95% at 50% 42%,rgba(74,125,190,.42),transparent 72%),linear-gradient(115deg,var(--navy1),var(--navy) 50%,var(--navy2))}
 .trang-chu .dau .khung{max-width:1420px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 clamp(14px,2vw,34px);padding:22px 18px}
 .trang-chu h1{margin:0;font-family:var(--serif);font-weight:700;line-height:1.2}
 .trang-chu h1 .lon{display:block;font-size:clamp(3rem,5vw,4.5rem);letter-spacing:-.012em;white-space:nowrap;text-shadow:0 2px 14px rgba(3,14,33,.45)}
 .trang-chu h1 .gach{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.trang-chu h1 .co{display:block;font-size:clamp(1.5rem,2.5vw,2.2rem);color:var(--vang1);margin-top:8px}
+.trang-chu h1 .co{display:block;white-space:nowrap;font-size:clamp(1.5rem,2.5vw,2.2rem);color:var(--vang1);margin-top:8px}
 .vach{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 12px;max-width:460px}
 .vach::before,.vach::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--vang))}.vach::after{transform:scaleX(-1)}
 .vach svg{width:30px;height:30px;flex:none}
@@ -27,8 +27,8 @@
 }
 @media(max-width:600px){
  .trang-chu .dau .khung{padding:22px 14px 12px}
- .trang-chu h1 .lon{font-size:clamp(2.700rem,14vw,4rem);line-height:1.12}.trang-chu h1 .lon span{display:block}
- .trang-chu h1 .co{font-size:clamp(1.25rem,6vw,1.700rem)}.trang-chu .dau p{font-size:.95rem}
+ .trang-chu h1 .lon{font-size:13.500vw;line-height:1.12}.trang-chu h1 .lon span{display:block}
+ .trang-chu h1 .co{font-size:5.300vw}.trang-chu .dau p{font-size:clamp(12.500px,3.700vw,18px)}
  .trai{max-width:172px}.phai{max-width:150px}
 }
 main{flex:1}

@@ -56,3 +56,6 @@ mjx-container.lien mjx-mtable{margin-top:.2em;margin-bottom:.2em}
 @media print{.luyen-tap footer::before{display:none}}
 .trang-de.anh .cau{box-shadow:none}
 @media(max-width:640px){.trang-de .dau h1{flex-basis:7em}}
+
+footer .ft-y{display:inline-block}footer .ft-noi{white-space:pre-wrap}
+@media(max-width:600px){footer .ft-y{display:block;text-wrap:balance;-webkit-text-size-adjust:100%;text-size-adjust:100%}footer .ft-noi{display:none}}

@@ -1,3 +1,9 @@
+/* Chân trang: màn hình hẹp thì mỗi ý một hàng, không rớt lẻ chữ */
+(function(){
+  var f=document.querySelector('footer');if(!f||f.children.length)return;
+  var ds=f.textContent.trim().split(/ (·|—) /);f.textContent='';
+  ds.forEach(function(x,i){var e=document.createElement('span');e.className=i%2?'ft-noi':'ft-y';e.textContent=i%2?' '+x+' ':x;f.appendChild(e)});
+})();
 /* Phương án có công thức dài thì tự xếp 2 cột hoặc 1 cột, không bị cắt chữ */
 (function(){
   if(!window.ResizeObserver)return;
